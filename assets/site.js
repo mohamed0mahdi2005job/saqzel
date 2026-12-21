@@ -162,5 +162,5 @@
   /* ---------- The WhatsApp button steps aside when the contact section is on screen ---------- */
   new IntersectionObserver(([e]) => $("fab").classList.toggle("away", e.isIntersecting), { threshold: .3 }).observe($("contact"));
   // On a phone it starts in the header, so it never covers the name form.
-  new IntersectionObserver(([e]) => $("fab").classList.toggle("up", e.isIntersecting), { rootMargin: "0px 0px -25% 0px" }).observe($("try"));
+  new IntersectionObserver(([e]) => $("fab").classList.toggle("up", e.isIntersecting), { threshold: 0 }).observe($("try"));
 }
