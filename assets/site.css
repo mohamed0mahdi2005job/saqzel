@@ -156,6 +156,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  @keyframes run{from{transform:translateX(var(--from,120px))}}
  [dir=ltr] .list h3{--from:-120px}
 }}
+@media(min-width:901px) and (max-width:1640px){.pitch{padding-bottom:88px}}
 @media(max-width:900px){
  .pitch,.desk,.split,.close{grid-template-columns:minmax(0,1fr)}
  .ours{position:static}

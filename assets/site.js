@@ -13,7 +13,7 @@
     falcon.src = document.querySelector(".logo img").src;
     await falcon.decode().catch(() => 0);
     const field = new LetterField($("field"), $("area")), scene = $("scene");
-    if (!field.ok) { $("area").innerHTML = ""; $("area").append(el("p", { className: "plain", textContent: "فيلتورا  VELTORA" })); return; }
+    if (!field.ok) { $("try").hidden = $("still").hidden = true; return; }
     const name = (first, second) => {
       const [one, two] = field.pair(first, second);
       return { steps: [one, two], text: say("الاسم نفسه، والحروف نفسها، بلغتين", "One name, letter for letter, in two alphabets") };

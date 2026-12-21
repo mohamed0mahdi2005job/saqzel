@@ -119,31 +119,18 @@ void main(){ vec2 u = gl_PointCoord - .5; if (dot(u,u) > .25) discard; gl_FragCo
       this.canvas = canvas; this.area = area;
       this.calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
-      this.ok = !!gl;
-      if (!gl) return;
+      // Without WebGL the same points are drawn on an ordinary canvas, with fewer of them.
+      this.flat = gl ? null : canvas.getContext("2d");
+      this.ok = !!(gl || this.flat);
+      if (!this.ok) return;
       this.gl = gl;
-      this.count = innerWidth < 700 ? 9000 : 26000;
+      this.count = gl ? (innerWidth < 700 ? 9000 : 26000) : (innerWidth < 700 ? 4500 : 9000);
       const n = this.count;
       this.a = new Float32Array(n * 2); this.b = new Float32Array(n * 2);
       this.c0 = new Float32Array(n * 3).fill(1); this.c1 = new Float32Array(n * 3).fill(1);
       const r = new Float32Array(n * 4).map(Math.random);
       this.r = r;
-      const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-      const prog = gl.createProgram();
-      gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAG));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { this.ok = false; return; }
-      gl.useProgram(prog);
-      this.u = {};
-      for (const k of ["res", "t", "time", "dpr", "scat", "mouse"]) this.u[k] = gl.getUniformLocation(prog, k);
-      this.buf = {};
-      for (const [k, size] of [["a", 2], ["b", 2], ["r", 4], ["c0", 3], ["c1", 3]]) {
-        const loc = gl.getAttribLocation(prog, k), id = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, id); gl.bufferData(gl.ARRAY_BUFFER, this[k], gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-        this.buf[k] = id;
-      }
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      if (gl && !this.program(gl)) { this.ok = false; return; }
       this.t = 1; this.scat = 0; this.mouse = [0, 0, 0];
       this.probe = document.createElement("span");
       this.probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre;left:0;top:0;line-height:1;pointer-events:none";
@@ -170,8 +157,29 @@ void main(){ vec2 u = gl_PointCoord - .5; if (dot(u,u) > .25) discard; gl_FragCo
       this.clock = 0; this.last = performance.now(); this.running = false;
     }
 
+    program(gl) {
+      const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      this.u = {};
+      for (const k of ["res", "t", "time", "dpr", "scat", "mouse"]) this.u[k] = gl.getUniformLocation(prog, k);
+      this.buf = {};
+      for (const [k, size] of [["a", 2], ["b", 2], ["r", 4], ["c0", 3], ["c1", 3]]) {
+        const loc = gl.getAttribLocation(prog, k), id = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, id); gl.bufferData(gl.ARRAY_BUFFER, this[k], gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+        this.buf[k] = id;
+      }
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      return true;
+    }
+
     send(...keys) {
       const gl = this.gl;
+      if (!gl) return;
       for (const k of keys) { gl.bindBuffer(gl.ARRAY_BUFFER, this.buf[k]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this[k]); }
     }
 
@@ -182,7 +190,7 @@ void main(){ vec2 u = gl_PointCoord - .5; if (dot(u,u) > .25) discard; gl_FragCo
       this.canvas.width = Math.round(this.w * this.dpr); this.canvas.height = Math.round(this.h * this.dpr);
       const z = this.area.getBoundingClientRect();
       this.box = { x: z.left - k.left, y: z.top - k.top, w: z.width, h: z.height };
-      this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      this.gl?.viewport(0, 0, this.canvas.width, this.canvas.height);
     }
 
     // Points that fill each letter of a word, one list per letter.
@@ -293,6 +301,32 @@ void main(){ vec2 u = gl_PointCoord - .5; if (dot(u,u) > .25) discard; gl_FragCo
       return groups;
     }
 
+    paint() {
+      const gl = this.gl, u = this.u;
+      gl.uniform2f(u.res, this.w, this.h); gl.uniform1f(u.t, this.t); gl.uniform1f(u.time, this.calm ? 0 : this.clock);
+      gl.uniform1f(u.dpr, this.dpr); gl.uniform1f(u.scat, this.scat);
+      gl.uniform3f(u.mouse, ...(this.calm ? [0, 0, 0] : this.mouse));
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, this.count);
+    }
+
+    paintFlat() {
+      const c = this.flat, { a, b, r, c0, c1, t, w, h, dpr, scat } = this, time = this.calm ? 0 : this.clock, [mx, my, pull] = this.calm ? [0, 0, 0] : this.mouse;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+      c.globalAlpha = 1 - scat * .75;
+      let shade = "";
+      for (let i = 0; i < this.count; i++) {
+        const j = i * 2, k = i * 3, q = i * 4, x = Math.min(1, Math.max(0, t * 1.7 - r[q] * .7));
+        const p = x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2, s = Math.sin(p * Math.PI), dx = b[j] - a[j], dy = b[j + 1] - a[j + 1], bend = s * (r[q + 1] - .5) * .42, sway = .7 + s * 12;
+        let X = a[j] + dx * p - dy * bend + Math.sin(time * .9 + r[q + 2] * 40) * sway + (r[q + 2] - .5) * scat * w * 1.1;
+        let Y = a[j + 1] + dy * p + dx * bend + Math.cos(time * .8 + r[q + 3] * 40) * sway + (r[q + 3] - .35) * scat * h * 1.2;
+        if (pull) { const ux = X - mx, uy = Y - my, l = Math.max(1, Math.hypot(ux, uy)); if (l < 130) { const o = (1 - l / 130) * 54 * pull / l; X += ux * o; Y += uy * o; } }
+        const lift = .16 * (1 - s), mix = o => Math.round((c0[k + o] + (c1[k + o] - c0[k + o]) * p) * (1 - lift) * 255 + lift * 255);
+        const ink = `rgb(${mix(0)},${mix(1)},${mix(2)})`, size = 1.8 + r[q + 1] * 1.9;
+        if (ink !== shade) c.fillStyle = shade = ink;
+        c.fillRect(X, Y, size, size);
+      }
+    }
+
     loop() {
       if (this.running || !this.ok) return;
       this.running = true;
@@ -301,11 +335,7 @@ void main(){ vec2 u = gl_PointCoord - .5; if (dot(u,u) > .25) discard; gl_FragCo
         const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now;
         if (!this.paused) this.clock += dt;
         this.t = Math.min(1, this.t + dt / 2.1);
-        const gl = this.gl, u = this.u;
-        gl.uniform2f(u.res, this.w, this.h); gl.uniform1f(u.t, this.t); gl.uniform1f(u.time, this.calm ? 0 : this.clock);
-        gl.uniform1f(u.dpr, this.dpr); gl.uniform1f(u.scat, this.scat);
-        gl.uniform3f(u.mouse, ...(this.calm ? [0, 0, 0] : this.mouse));
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, this.count);
+        this.gl ? this.paint() : this.paintFlat();
         if (this.calm && this.t >= 1) { this.running = false; return; }
         requestAnimationFrame(step);
       };
