@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saqzel: برامج لمكاتب العلامات التجارية</title>
-<meta name="description" content="Saqzel شركة برمجيات من مصر. برنامجها IP Agent يقارن العلامات المنشورة في نشرات العلامات التجارية بسجلات مكتبك، بالعربية والإنجليزية.">
-<meta property="og:title" content="Saqzel: برامج تقرأ العربية والإنجليزية معًا">
-<meta property="og:description" content="IP Agent يراجع نشرات العلامات التجارية لمكاتب الملكية الفكرية.">
+<title>Saqzel: ذكاء اصطناعي يفهم العربية والإنجليزية</title>
+<meta name="description" content="Saqzel تبني أنظمة وخدمات ذكاء اصطناعي للشركات: IP Agent لإدارة مكاتب الملكية الفكرية، وPublication Watch لمراقبة نشر العلامات التجارية، وخدمات ذكاء اصطناعي أخرى.">
+<meta property="og:title" content="Saqzel: ذكاء اصطناعي يفهم العربية والإنجليزية">
+<meta property="og:description" content="اكتب اسمك وشاهده يتحول إلى اللغة الأخرى حرفًا بحرف.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamed0mahdi2005job.github.io/saqzel/">
 <meta property="og:image" content="https://mohamed0mahdi2005job.github.io/saqzel/assets/share.png">
@@ -14,106 +14,113 @@
 <meta name="theme-color" content="#00696c">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/kufam-arabic-wght-normal.woff2">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="wrap top">
- <a class="wordmark" href="#" dir="ltr">Saqzel</a>
- <nav aria-label="أقسام الموقع">
-  <a href="#ip-agent">IP Agent</a>
-  <a href="#about">عن الشركة</a>
-  <a href="#contact">تواصل معنا</a>
-  <a href="en/index.html" lang="en" dir="ltr">English</a>
- </nav>
-</header>
-
-<main>
-<div class="wrap intro">
- <h1>برامج تقرأ العربية والإنجليزية معًا</h1>
- <div>
-  <p>Saqzel شركة برمجيات من مصر. برنامجنا IP Agent يراجع نشرات العلامات التجارية لمكاتب الملكية الفكرية، ويُظهر الأسماء المنشورة القريبة من علامات عملائها، حتى لو كُتبت بحروف لغة أخرى.</p>
-  <div class="acts"><a class="btn" href="#contact">اطلب عرضًا تجريبيًا</a><a href="#ip-agent">تعرّف على IP Agent</a></div>
+<div class="hero" id="top">
+ <canvas id="field" aria-hidden="true"></canvas>
+ <header class="wrap top">
+  <a class="wordmark" href="#top" dir="ltr">Saqzel</a>
+  <nav aria-label="أقسام الموقع">
+   <a href="#ip-agent">IP Agent</a>
+   <a href="#watch">Publication Watch</a>
+   <a href="#services">الخدمات</a>
+   <a href="en/index.html" lang="en" dir="ltr">English</a>
+  </nav>
+ </header>
+ <div class="sky wrap"><div id="area"></div><p id="scene" aria-live="polite">الاسم نفسه، والحروف نفسها، بلغتين</p></div>
+ <div class="wrap pitch">
+  <div>
+   <h1>ذكاء اصطناعي يفهم شغلك بالعربية والإنجليزية</h1>
+   <p>Saqzel شركة من مصر تبني أنظمة وخدمات ذكاء اصطناعي للشركات.</p>
+  </div>
+  <form id="try" novalidate>
+   <label for="name">جرّبها على اسمك أو اسم شركتك</label>
+   <div><input id="name" name="name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="اكتب اسمًا"><button class="btn">حوّله</button></div>
+   <p id="hint">بالعربية أو بالإنجليزية. الكتابة تقريبية، والاسم لا يخرج من جهازك.</p>
+  </form>
  </div>
+ <button class="still" id="still" type="button" aria-pressed="false">أوقف الحركة</button>
 </div>
 
-<div class="stage"><div class="wrap">
- <div class="names" id="names">
-  <span class="from">منشور في النشرة</span>
-  <span class="name" id="pub" lang="ar">فيلتورا</span>
-  <div class="gap"></div>
-  <span class="name" id="rec" lang="en" dir="ltr">VELTORA</span>
-  <span class="from">مسجّل في مكتبك</span>
-  <svg id="threads" aria-hidden="true"></svg>
+<main>
+<section class="agent" id="ip-agent"><div class="wrap">
+ <div class="lead logo"><img src="assets/ip-agent-logo.png" width="299" height="332" alt="شعار IP Agent">
+  <div><h2>IP Agent يدير المكتب كله</h2><p>نظام إدارة العلامات التجارية: العملاء والإيداعات والتجديدات والاعتراضات والمدفوعات، بالعربية والإنجليزية.</p></div></div>
+ <div class="screens">
+  <img class="s1" src="assets/client-ar.webp" width="1400" height="683" loading="lazy" alt="صفحة عميل في IP Agent وفيها جدول علاماته">
+  <img class="s2" src="assets/alerts-ar.webp" width="1400" height="373" loading="lazy" alt="عشر قوائم للمواعيد في IP Agent">
  </div>
- <div class="verdict" aria-live="polite">
-  <b id="score" dir="ltr">90%</b>
-  <p><strong id="why">نفس الاسم بحروف عربية وإنجليزية</strong><span id="say">كل حرف له مقابل في اللغة الأخرى. الخطوط تتقاطع لأن العربية تُقرأ من اليمين.</span></p>
+ <p class="small">صور من البرنامج نفسه ببيانات تجريبية.</p>
+ <div class="split">
+  <form class="calc" id="calc"><h3>احسب آخر يوم للاعتراض</h3>
+   <label for="land">دولة النشرة</label>
+   <select id="land"><option value="60">مصر</option><option value="30">الإمارات</option><option value="60">السعودية</option><option value="60">قطر</option><option value="60">الكويت</option><option value="60">عُمان</option><option value="60">البحرين</option><option value="3m">الأردن</option></select>
+   <label for="day">تاريخ النشر</label><input id="day" type="date">
+   <output id="due" for="land day"></output><i class="left" aria-hidden="true"><b></b></i>
+   <p class="small">بالمدد المضبوطة في IP Agent. راجع الموعد مع الجهة الرسمية قبل أن تعتمد عليه.</p></form>
+  <dl><div><dt>صفحة واحدة لكل عميل</dt><dd>علاماته في كل الدول ومواعيده ومدفوعاته، وتقرير Word ترسله له.</dd></div><div><dt>عشر قوائم للمواعيد</dt><dd>التجديد والرسوم والردود والتظلمات، وتظهر في تقويم Outlook أو الهاتف.</dd></div><div><dt>شهادات وخطابات</dt><dd>يربط الشهادات الإماراتية بعلاماتها ويجهز ترجمتها، ومعه ثمانية خطابات Word.</dd></div><div><dt>على سيرفر مكتبك</dt><dd>جهاز واحد في المكتب وباقي الأجهزة من المتصفح، ونسخة احتياطية كل يوم.</dd></div></dl>
  </div>
- <div class="picks" id="picks" role="group" aria-label="اختر مثالًا آخر"></div>
- <p class="small">الأسماء أمثلة غير حقيقية، والنسبة وسببها من IP Agent نفسه.</p>
-</div></div>
-
-<section id="ip-agent"><div class="wrap">
- <div class="product">
-  <img src="assets/ip-agent-logo.png" width="299" height="332" alt="شعار IP Agent">
-  <div><h2>IP Agent</h2><p>نظام كامل لإدارة العلامات التجارية داخل المكتب، بالعربية والإنجليزية. وأهم ما فيه مراقبة النشر.</p></div>
- </div>
- <ol class="steps">
-  <li><h3>ارفع النشرة</h3><p>ملف PDF أو Excel، مع الدولة ورقم العدد وتاريخ النشر.</p></li>
-  <li><h3>قارنها بسجلاتك</h3><p>يقارن البرنامج كل اسم منشور بعلامات مكتبك، بالكتابة وبالنطق.</p></li>
-  <li><h3>راجع النتائج</h3><p>مع كل نتيجة نسبتها وسببها وصفحتها في النشرة، وفريقك يحدد المهم منها.</p></li>
-  <li><h3>تابع موعد الاعتراض</h3><p>تبقى العلامة في التنبيهات حتى آخر يوم، ومعها خطاب Word جاهز للعميل.</p></li>
- </ol>
 </div></section>
 
-<section class="days"><div class="wrap">
- <div><h2>موعد الاعتراض محسوب لكل دولة</h2>
- <p>يبدأ العد من تاريخ النشر حسب دولة النشرة. وإذا كتبت موعدًا بنفسك، يعتمده البرنامج بدلًا من المحسوب.</p></div>
- <ul class="bars">
-  <li><div><span>الإمارات</span><b>30 يومًا</b></div><i style="--w:32.6%"></i></li>
-  <li><div><span>مصر والسعودية وقطر والكويت وعُمان والبحرين</span><b>60 يومًا</b></div><i style="--w:65.2%"></i></li>
-  <li><div><span>الأردن</span><b>3 أشهر</b></div><i style="--w:100%"></i></li>
+<section class="watch" id="watch"><div class="wrap">
+ <div class="lead">
+  <h2>Publication Watch يقرأ النشرة قبل أن تفوتك علامة</h2>
+  <p>برنامج المراقبة بجانب IP Agent. يقارن كل علامة منشورة بعلامات عملائك: الاسم والنطق والمعنى والشعار. اختر علامة وشاهده يعمل.</p>
+ </div>
+ <div class="desk">
+  <div class="ours"><h3>علامة عميلك</h3><div id="marks" role="group" aria-label="اختر علامة"></div>
+   <p id="tally" aria-live="polite"></p></div>
+  <div class="gazette" id="gazette"><div class="head"><b>نشرة العلامات، عدد تجريبي</b><span>30 علامة</span></div><ul id="notices"></ul><i class="beam" aria-hidden="true"></i></div>
+ </div>
+ <p class="small">الأسماء غير حقيقية. الدرجات والقرارات حسبها محرك Publication Watch نفسه.</p>
+ <div class="facts">
+  <div><h3>يقرأ الكلام داخل الصورة</h3><p>في اختبارنا على نشرة قطر B-348، ربط 299 صورة بإعلاناتها، وقرأ كلمات في 276 منها.</p></div>
+  <div><h3>يلاحظ الشعارات المتشابهة</h3><p>حتى لو كان الشعار معكوسًا أو بالأبيض والأسود. أما تشابه الفكرة، فيتركه لك.</p></div>
+  <div><h3>يتعلم من قراراتك</h3><p>كل نتيجة تقبلها أو ترفضها تدرّبه على طريقة مكتبك، على جهازك أنت.</p></div>
+ </div>
+ <p class="status">Publication Watch قيد التطوير الآن، ونعرض عليك النسخة الحالية عند الطلب. <a href="https://wa.me/201099397603?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20Saqzel%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20Publication%20Watch">اطلب عرضًا</a></p>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+ <div class="lead"><h2>أي شغل تحتاج فيه ذكاءً اصطناعيًا</h2>
+ <p>هذه بدايات، وليست حدودًا. ما بنيناه من قبل مكتوب بجانبه اسمه.</p></div>
+ <ul class="list">
+   <li class="built"><h3>قراءة المستندات والصور</h3><p>من ملف PDF أو صورة فيها كلام عربي وإنجليزي إلى جدول بيانات جاهز.</p><span>بنينا: Publication Watch</span></li>
+   <li class="built"><h3>بحث ومطابقة بين اللغتين</h3><p>تكتب الاسم بلغة، فيجده البرنامج مكتوبًا باللغة الأخرى أو بخطأ إملائي.</p><span>بنينا: Publication Watch وIP Agent</span></li>
+   <li class="built"><h3>نظام إدارة لشركتك</h3><p>ملفات العملاء والمواعيد والتقارير والخطابات في مكان واحد، مفصّل على شغلك.</p><span>بنينا: IP Agent</span></li>
+   <li class="built"><h3>أتمتة الشغل المتكرر</h3><p>خطابات وتقارير ونسخ احتياطية كنت تعملها بيدك، يجهزها البرنامج عنك.</p><span>بنينا: IP Agent</span></li>
+   <li class="built"><h3>ذكاء اصطناعي داخل شركتك</h3><p>النماذج تعمل على أجهزتك، فبيانات العملاء لا تخرج.</p><span>بنينا: Publication Watch</span></li>
+   <li class="built"><h3>فيديوهات وتصميمات إعلانية</h3><p>إعلانات قصيرة بالعربية والإنجليزية، للموبايل والشاشات.</p><span>بنينا: فيديو IP Agent</span></li>
+   <li class="offer"><h3>شات بوت لخدمة العملاء</h3><p>يرد على أسئلة عملائك على الموقع أو واتساب، ويحوّل الصعب منها لفريقك.</p><span>خدمة نقدمها</span></li>
+   <li class="offer"><h3>مساعد صوتي بالعربية</h3><p>يسمع كلام الناس كما يقولونه، ويرد عليهم أو يسجّل طلبهم.</p><span>خدمة نقدمها</span></li>
+   <li class="offer"><h3>مساعد يجيب من ملفات شركتك</h3><p>اسأله عن عقد أو سياسة أو طلب قديم، فيجيب ويفتح لك المصدر.</p><span>خدمة نقدمها</span></li>
+   <li class="offer"><h3>ربط الذكاء الاصطناعي بأنظمتك</h3><p>نضيفه إلى البرامج التي تعمل بها الآن بدل أن نغيّرها.</p><span>خدمة نقدمها</span></li>
  </ul>
+ <a class="other" href="https://wa.me/201099397603?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20Saqzel%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20">عندك فكرة ليست هنا؟ احكها لنا</a>
+ <figure class="film"><video controls muted playsinline preload="none" width="1280" height="720" poster="assets/promo.webp" src="assets/promo.mp4"></video><figcaption>من فيديو IP Agent الإعلاني</figcaption></figure>
 </div></section>
 
-<section><div class="wrap">
- <h2>وباقي عمل المكتب في المكان نفسه</h2>
- <div class="shot">
-  <figure><img src="assets/client-ar.webp" width="1400" height="683" loading="lazy" alt="صفحة عميل في IP Agent: عدد علاماته حسب الحالة، وجدول بكل علامة ودولتها وفئتها وحالتها"></figure>
-  <div><h3>صفحة واحدة لكل عميل</h3><p>علاماته في كل الدول، ومواعيده المفتوحة، ومدفوعاته. ومنها تُخرج تقرير محفظة بصيغة Word ترسله له.</p></div>
- </div>
- <div class="shot">
-  <figure><img src="assets/alerts-ar.webp" width="1400" height="373" loading="lazy" alt="صفحة التنبيهات في IP Agent: عشرة أزرار للمواعيد، مع عدد البنود في كل زر"></figure>
-  <div><h3>عشر قوائم للمواعيد</h3><p>التجديد قبل الانتهاء بستة أشهر، والرسوم، والردود، والتظلمات، والمهام. ويمكن لكل مستخدم إضافتها إلى تقويمه على Outlook أو الهاتف.</p></div>
- </div>
- <p class="note small">الصور من البرنامج نفسه ببيانات تجريبية.</p>
- <dl class="also">
-  <div><dt>شهادات التسجيل</dt><dd>اختر مجلد الشهادات الإماراتية، فيربط البرنامج كل شهادة بعلامتها من رقم الإيداع، ويجهز ترجمتها الإنجليزية.</dd></div>
-  <div><dt>خطابات العملاء</dt><dd>ثمانية خطابات Word تُملأ من بيانات العلامة، من الإيداع حتى التسجيل أو الرفض.</dd></div>
-  <div><dt>العمل على عدة علامات</dt><dd>أضف إجراءً أو مهمة لمجموعة علامات مرة واحدة، مع معاينة قبل الحفظ وإمكانية التراجع.</dd></div>
-  <div><dt>جودة البيانات</dt><dd>تسعة فحوص تُظهر العلامات التي تحتاج تصحيحًا في التاريخ أو الرقم أو الدولة أو المالك.</dd></div>
- </dl>
-</div></section>
-
-<section class="plain"><div class="wrap pair">
- <div><h2>بيانات عملائك على سيرفر مكتبك</h2>
- <p>يُثبَّت البرنامج على جهاز واحد في المكتب، وتفتحه باقي الأجهزة من المتصفح. البيانات في قاعدة Microsoft SQL Server، ومنها نسخة احتياطية تلقائية كل يوم.</p></div>
- <div><h2>ما الذي لا يفعله</h2>
- <p>المقارنة بالأسماء فقط، وليست بالصور والرسومات. الصفحات الممسوحة ضوئيًا تحتاج مراجعة يدوية. جرّبناه على نشرات الإمارات وقطر، وفي نشرة قطر يُكتب الاسم يدويًا من صورة العلامة. وقرار الاعتراض يبقى قرارك.</p></div>
-</div></section>
-
-<section class="plain" id="about"><div class="wrap">
- <h2>عن Saqzel</h2>
- <p style="margin-top:14px;font-size:19px">أسس Saqzel محمد مهدي، الذي صمم IP Agent وبرمجه. نبني برامج للمكاتب التي تعمل بالعربية والإنجليزية كل يوم، وبدأنا بمكاتب العلامات التجارية.</p>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
- <div><h2>شاهد IP Agent في 15 دقيقة</h2>
- <p>نعرض عليك البرنامج أونلاين ببيانات تجريبية. لا نحتاج أي بيانات من عملائك.</p></div>
- <div class="ways"><!-- CONTACT --><a href="https://wa.me/201099397603">راسلنا على واتساب<br><span dir="ltr">+20 10 9939 7603</span></a><a href="mailto:mohamed0mahdi02005@gmail.com">راسلنا بالإيميل<br><span dir="ltr">mohamed0mahdi02005@gmail.com</span></a><!-- /CONTACT --></div>
+<section class="way"><div class="wrap">
+ <h2>كيف نبدأ</h2>
+ <ol><li><h3>تحكي لنا المشكلة</h3><p>رسالة واتساب تكفي. نسأل ونفهم كيف يسير الشغل الآن.</p></li>
+ <li><h3>نجرّب على عينة</h3><p>جزء صغير من شغلك، لترى النتيجة قبل أن نبني النظام كله.</p></li>
+ <li><h3>نبني ونسلّم</h3><p>برنامج يشتغل عندك، ونعلّم فريقك كيف يستخدمه.</p></li></ol>
 </div></section>
 </main>
-<footer><div class="wrap"><span dir="ltr">© 2026 Saqzel</span><a href="en/index.html" lang="en" dir="ltr">Read this site in English</a></div></footer>
+
+<div class="contact" id="contact">
+ <canvas id="field2" aria-hidden="true"></canvas>
+ <div class="sky2 wrap"><div id="area2"></div></div>
+ <div class="wrap close">
+  <div><h2>قل لنا ماذا تريد أن يعمل عنك</h2><p>أسس Saqzel محمد مهدي، الذي صمم IP Agent وPublication Watch وبرمجهما.</p></div>
+  <div class="ways"><a href="https://wa.me/201099397603?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20Saqzel%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20">واتساب<span dir="ltr">+20 10 9939 7603</span></a><a href="mailto:mohamed0mahdi02005@gmail.com">إيميل<span dir="ltr">mohamed0mahdi02005@gmail.com</span></a></div>
+ </div>
+ <footer class="wrap"><span dir="ltr">© 2026 Saqzel</span><a href="en/index.html" lang="en" dir="ltr">Read this site in English</a></footer>
+</div>
+<a class="fab" id="fab" href="https://wa.me/201099397603?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20Saqzel%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20">كلّمنا على واتساب</a>
+<script src="assets/letters.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
